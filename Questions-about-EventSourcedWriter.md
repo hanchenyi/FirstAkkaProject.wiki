@@ -1,6 +1,6 @@
 Hi, I am new to eventuate and I met some questions about EventSourcedWriter. Here is the detailed part about the write() progress of EventSourcedWriter. Where I did insert item into each batches, when the write() method is called, there would be missed item in batches, thus the updates to database failed.
 
-```
+```javascript
 
 import com.rbmhtechnology.eventuate._
 
@@ -63,8 +63,8 @@ trait AbstractWriter[T] extends EventsourcedWriter[Long, Unit] {
   override def readSuccess(result: Long): Option[Long] = Some(result + 1L)
 
   }
-
 }
+
 ```
 class OrderWriter(
   marketId: MarketId,
