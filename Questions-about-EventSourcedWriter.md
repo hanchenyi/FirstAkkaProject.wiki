@@ -1,4 +1,12 @@
-Hi, I am new to eventuate and I met some questions about EventSourcedWriter. Here is the detailed part about the write() progress of EventSourcedWriter. Where I did insert item into each batches, when the write() method is called, there would be missed item in batches, thus the updates to database failed.
+Hi, I am new to eventuate and I met some questions about EventSourcedWriter. Here we have two actors, one is Abstract writer which extends EventSourcedWriter. The other is order writer which extends Abstract writer. 
+
+Basically, when onEvent of order writer is called, Event EOrderSubmitted or EOrderCancelled receive messages, the item information will be added into the batch of each Writable respectively by add method. 
+
+Currently Where I did insert item into each batches, the Abstract writer will call the write() method to execute the DBIO action which belongs to database action, here we use slick based on scala. But we found there would be missed item in batches, because it is about asynchronous action.
+
+When we place 100 orders one by one, there are less than 100 orders in database, which means the item message in each batch are lost. Is there anyone familiar with eventuate? Thank you very much!
+
+Chenyi
 
 ```
 import com.rbmhtechnology.eventuate._
@@ -70,7 +78,7 @@ trait AbstractWriter[T] extends EventsourcedWriter[Long, Unit] {
 class OrderWriter(
   marketId: MarketId,
   override val eventLog: ActorRef,
-  val module: BullPersistenceModule
+  val module: PersistenceModule
 )
     extends AbstractWriter[Order] with MarketCommon {
 
