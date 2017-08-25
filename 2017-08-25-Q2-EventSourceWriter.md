@@ -1,6 +1,6 @@
 Currently I use the demo in official website, remove the mutual object Writable. This is perfectly working in my current project. But I still have a few questions about replaybatchsize. In my opinion, replaybatchsize means the number of events consumed when event handler is called. In other words, replaybatchsize is the threshold value which will trigger write method to be called.
 
-Where we set replaybatchsize equals to 16, we put some logs into write method and event handler (onEvent). Here we found, once we place one order, EOrderSubmitted executes the add method, at the same time write() method is called twice when the lastSequenceNr remains the same. How could I use replaybatchsize to optimise the system. Thank you very much.
+Where we set replaybatchsize equals to 16, we put some logs into write method and event handler (onEvent). Here we found, once we place one order, EOrderSubmitted executes the add method, at the same time write() method is called twice when the lastSequenceNr remains the same. How could I use replaybatchsize to optimise the system. For example, if there are 5 writers extending EventSourcedWriter, every writer has a variable batch to collect information during event processing. For each writer, is it a serial processing? For a system, are these five writers working in parallel condition to use 5 independent batch and call write method, in order to interact with database. Thank you very much.
 
 Chenyi
 
