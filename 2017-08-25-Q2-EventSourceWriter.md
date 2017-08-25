@@ -1,3 +1,9 @@
+Currently I use the demo in official website, remove the mutual object Writable. This is perfectly working in my current project. But I still have a few questions about replaybatchsize. In my opinion, replaybatchsize means the number of events consumed when event handler is called. In other words, replaybatchsize is the threshold value which will trigger write method to be called.
+
+Where we set replaybatchsize equals to 16, we put some logs into write method and event handler (onEvent). Here we found, once we place one order, EOrderSubmitted executes the add method, at the same time write() method is called twice when the lastSequenceNr remains the same. How could I use replaybatchsize to optimise the system. Thank you very much.
+
+Chenyi
+
 ```
 Write() is called, snr===========5 and batch = Vector()
 EOrderSubmitted-started:
@@ -59,7 +65,6 @@ class OrderWriter(
     println(s"Write() is called, snr===========${snr} and batch = ${batch}")
     val res = for {
       _ <- Future.sequence(batch.map(stmt =>
-        //println(stmt.toString)
         db.run(stmt)))
       _ <- db.run(module.writerProgresses.replaceId(id, snr))
     } yield ()
