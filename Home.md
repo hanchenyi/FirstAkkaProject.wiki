@@ -1,2 +1,2 @@
 - [Question About EventSourcedWriter](https://github.com/hanchenyi/FirstAkkaProject/wiki/2017-08-23-Q1-EventSourceWriter)
-- [Question 2 About EventSourcedWriter](Q2)
+- [Question 2 About EventSourcedWriter](https://github.com/hanchenyi/FirstAkkaProject/wiki/2017-08-25-Q2-EventSourceWriter)
