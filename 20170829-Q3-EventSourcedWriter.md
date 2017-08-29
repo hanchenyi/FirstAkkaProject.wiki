@@ -1,4 +1,4 @@
-Hi, I met a problem when I restart EventSourcedWriter. There are write failed happens due to mysql error (Duplicate entry 'fd89e09a312055e0f4661067fad1c65c' for key 'idx_order_id'). I am not sure that there is duplicate events existing in the snapshot of EventSourcedWriter. Thus when I restart the EventSourcedWriter, same events are consumed, conflict of mysql insert happens.
+Hi, I met a problem when I restart EventSourcedWriter. There are write failed happens due to mysql error (Duplicate entry 'fd89e09a312055e0f4661067fad1c65c' for key 'idx_order_id'). I am not sure that there is duplicate events existing in the snapshot of EventSourcedWriter. When I restart the EventSourcedWriter, same events are consumed, conflict of mysql insert happens.
 
 I would like to ask does replicate events are replayed when EventSourcedWriter restart ? Here is the running log.
 
@@ -34,4 +34,24 @@ Caused by: com.mysql.jdbc.exceptions.jdbc4.MySQLIntegrityConstraintViolationExce
 	at com.mysql.jdbc.ConnectionImpl.execSQL(ConnectionImpl.java:2734)
 	at com.mysql.jdbc.PreparedStatement.executeInternal(PreparedStatement.ja
 
+```
+
+Currently, my solution is adding a error processing part in writer method of Writer.
+
+```
+  override def write(): Future[Unit] = {
+    val snr = lastSequenceNr
+    val res = for {
+      _ <- Future.sequence(batch.map(stmt =>
+        db.run(stmt).recover {
+          case e: MySQLIntegrityConstraintViolationException => log.info(s"Duplicate entry, the entry has been saved")
+          case e: Throwable =>
+            log.error(s"${e.getMessage}")
+            throw e
+        }))
+      _ <- db.run(module.writerProgresses.replaceId(id, snr))
+    } yield ()
+    batch = Vector.empty // clear batch
+    res
+  }
 ```
