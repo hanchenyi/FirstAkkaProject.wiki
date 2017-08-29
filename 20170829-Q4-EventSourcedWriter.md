@@ -1,9 +1,10 @@
-This is the realization of read method. There would be a writerProgresses table including a actor id and relative sequence number. I think method read() and readSuccess has already avoid constraint violations, because there is a variable named `lastSequenceNr`
+This is the realization of read method. There would be a writerProgresses table including a actor id and relative sequence number. I think method read() and readSuccess has already avoid constraint violations, and also there is a variable named `lastSequenceNr` in write method in order to remember the sequence number of last processed event. 
+
+I would like to ask could these constraint conditions solve the problem of you mentioned? (it may be that the writer is re-attempting to write them after a restart if it crashed before deleting them.)
+ 
 ```
   override def write(): Future[Unit] = {
     val snr = lastSequenceNr
-    //Todo(hanchenyi):log.debug
-    log.debug(s"Write() is called, snr===========${snr} and batch = ${batch}")
     val res = for {
       _ <- Future.sequence(batch.map(stmt =>
         db.run(stmt).recover {
