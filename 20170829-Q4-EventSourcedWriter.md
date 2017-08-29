@@ -1,6 +1,22 @@
-This is the realization of read method. There would be a writerProgresses table including a actor id and relative sequence number. I think method read() and readSuccess has already avoid constraint violations, because there is a last sen
+This is the realization of read method. There would be a writerProgresses table including a actor id and relative sequence number. I think method read() and readSuccess has already avoid constraint violations, because there is a variable named `lastSequenceNr`
 ```
-
+  override def write(): Future[Unit] = {
+    val snr = lastSequenceNr
+    //Todo(hanchenyi):log.debug
+    log.debug(s"Write() is called, snr===========${snr} and batch = ${batch}")
+    val res = for {
+      _ <- Future.sequence(batch.map(stmt =>
+        db.run(stmt).recover {
+          case e: MySQLIntegrityConstraintViolationException => log.info(s"Duplicate entry, the entry has been saved")
+          case e: Throwable =>
+            log.error(s"${e.getMessage}")
+            throw e
+        }))
+      _ <- db.run(module.writerProgresses.replaceId(id, snr))
+    } yield ()
+    batch = Vector.empty // clear batch
+    res
+  }
 ```
 
 ```
