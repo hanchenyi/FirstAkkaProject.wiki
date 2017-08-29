@@ -1,4 +1,4 @@
-This is the realization of read method. There would be a writerProgresses table including a actor id and relative sequence number. I think method read() and readSuccess has already avoid constraint violations, and also there is a variable named `lastSequenceNr` in write method in order to remember the sequence number of last processed event. 
+This is the realization of read method. There would be a writerProgresses table including actor ids and relative sequence numbers. I think method read() and readSuccess has already avoid constraint violations, and also there is a variable named `lastSequenceNr` in write method in order to remember the sequence number of last processed event. 
 
 I would like to ask could these constraint conditions solve the problem of you mentioned? (it may be that the writer is re-attempting to write them after a restart if it crashed before deleting them.)
  
