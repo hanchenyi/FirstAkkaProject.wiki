@@ -2,3 +2,5 @@
 - [Question 2 About EventSourcedWriter](https://github.com/hanchenyi/FirstAkkaProject/wiki/2017-08-25-Q2-EventSourceWriter)
 - [Question 3 About EventSourcedWriter](https://github.com/hanchenyi/FirstAkkaProject/wiki/20170829-Q3-EventSourcedWriter)
 - [Question 4 About EventSourcedWriter](https://github.com/hanchenyi/FirstAkkaProject/wiki/20170829-Q4-EventSourcedWriter)
+- [Slick problem](https://github.com/hanchenyi/FirstAkkaProject/wiki/Slick-problem)
+- [akka problem]()
