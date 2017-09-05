@@ -23,3 +23,4 @@ db {
   }
 }
 ```
+What is the appropriate parameters of numThreads and min and max Connections ?
